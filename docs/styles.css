@@ -104,7 +104,7 @@ nav a:hover {
     text-align: left;
 }
 
-.hero-title {
+.hero-title h1 {
     color: white;
     font-size: clamp(36px, 5vw, 64px);
     max-width: 850px;
