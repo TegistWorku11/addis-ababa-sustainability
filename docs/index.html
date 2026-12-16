@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A data analytics case study examining environmental sustainability risk across 116 districts in Addis Ababa, Ethiopia.">
+  <meta name="description"
+    content="A data analytics case study examining environmental sustainability risk across 116 districts in Addis Ababa, Ethiopia.">
   <title>Addis Ababa Sustainability | Analytics Case Study</title>
   <link rel="stylesheet" href="styles.css">
-  
+
   <!-- Leaflet stylesheet -->
-  <link rel="stylesheet"
-      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
   <!-- Leaflet JavaScript library -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -20,14 +21,15 @@
   <!--Custom JavaScript-->
   <script src="script.js" defer></script>
 </head>
-  
+
 <body>
   <header class="site-header">
-    <a class="brand" href="#top">Urban Insights <span>· Case Study</span></a>
+    <a class="brand" href="#top">Addis Ababa Sustainability <span>| Case Study</span></a>
     <nav aria-label="Main navigation">
-      <a href="#challenge">Challenge</a>
-      <a href="#approach">Approach</a>
-      <a href="#insights">Insights</a>
+      <a href="#challenge">Approach</a>
+      <a href="#exploratory">Exploratory</a>
+      <a href="#spatial">Spatial</a>
+      <a href="#interactive">Map</a>
       <a href="#recommendations">Recommendations</a>
       <a href="https://tegistworku11.github.io/#projects">
         &larr; Back to Portfolio
@@ -36,135 +38,215 @@
   </header>
 
   <main id="top">
-    <section class="hero" aria-labelledby="hero-title">
-      <p class="eyebrow">DATA ANALYTICS · GEOSPATIAL RESEARCH · RECOMMENDATIONS</p>
-      <h1 id="hero-title">Mapping Environmental Sustainability Risk in Addis Ababa</h1>
-      <p class="hero-description">A data-driven approach to understanding urban environmental pressures and supporting
-      sustainable development in the midst of rapid urbanization</p>
-      <a class="button" href="#insights">Explore Interactive Map</a>
-      <a class="button" href="#final-section">Research Report</a>
-    </section>
-
-    <section id="stats" class="project-highlights">
-
-      <div class="stats-grid">
-
-        <article class="stats-card">
-          <strong>116</strong><span>Districts analyzed</span>
-        </article>
-
-         <article class="stats-card">
-          <strong>5</strong><span>Risk indicators</span>
-        </article>
-
-         <article class="stats-card">
-          <strong>Python + GIS</strong><span>Analytical workflow</span>
-        </article>
-        
+    <section class="hero">
+      <div>
+        <p class="eyebrow">GEOSPATIAL ANALYSIS · URBAN DEVELOPMENT · RECOMMENDATIONS</p>
+        <h1 id="hero-title">Mapping Environmental Sustainability Risk in Addis Ababa</h1>
+        <p class="hero-description">A data-driven approach to understanding urban environmental pressures and supporting
+          sustainable development in the midst of rapid urbanization</p>
+        <div class="buttons">
+          <a class="button" href="#interactive">Explore Interactive Map</a>
+          <a class="button secondary" href="#resources">Research Resources</a>
+        </div>
       </div>
     </section>
 
-    <section id="challenge" class="content-section">
-      
-      <h2>The Challenge & Analytical Approach</h2>
-      <p class="eyebrow">01 - PROJECT OVERVIEW</p>
-      <p>Urban growth, environmental pressure, and the need for localized sustainability assessments.</p>
+    <section class="container stats" aria-label="Project highlights">
+      <div class="stats-grid">
+        <article class="stats-card"><strong>116</strong>
+          <p>Districts analyzed</p>
+        </article>
+
+        <article class="stats-card"><strong>11</strong>
+          <p>Sub-cities</p>
+        </article>
+
+        <article class="stats-card"><strong>5</strong>
+          <p>Risk indicators</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="challenge" class="container content-section">
+      <p class="eyebrow">01 — PROJECT OVERVIEW</p>
+      <h2>The Challenge &amp; Analytical Approach</h2>
+      <p>Rapid urban development creates environmental pressures that vary across neighborhoods.
+        This study assesses relative sustainability risk at the woreda (district) level, providing
+        a basis for prioritizing further assessment and planning.</p>
+
+      <p>Five equally weighted indicators form the composite index: population density, road density,
+        transport density, built-up land and inverted NDVI (vegetation). Geospatial integration, transformation
+        and normalization support district-level comparison.</p>
 
       <div class="steps-tag">
         <span>Data integration</span>
         <span>Risk index</span>
         <span>Spatial analysis</span>
-        <span>Modeling</span>
+        <span>Statistical modeling</span>
       </div>
-      
     </section>
 
-    <section id="exploratory" class="content-section muted">
+    <section id="exploratory" class="container content-section">
+      <p class="eyebrow">02 — EXPLORATORY ANALYSIS</p>
       <h2>Understanding the Data</h2>
-      <p class="eyebrow">02 - EXPLORATORY ANALYSIS</p>
-      <div class="placeholder" role="note">Correlation heatmap</div>
-      <div class="placeholder" role="note">Indicator distributions</div>
-      <p>Key relationships between urbanization, infrastructure and vegetation.
-      Add descriptions of charts.</p>
-      
+      <p>Exploratory analysis examined relationships and distributions before constructing the composite risk index.</p>
+      <div class="data-grid">
+        <figure class="data-card">
+          <a class="data-image" href="assets/images/correlation_heatmap.png" target="_blank" rel="noopener">
+            <img src="assets/images/correlation_heatmap.png" alt="Indicator correlation" loading="lazy">
+          </a>
+
+          <figcaption class="data-description">
+            <h3>Indicator correlation</h3>
+            <p>Population density, built-up land and road density are strongly positively correlated,
+              while vegetation is negatively associated with urban development. Road and transport density
+              have a weaker relationship.
+            </p>
+            <a class="chart-link" href="assets/images/correlation_heatmap.png" target="_blank" rel="noopener">
+              View full-size figure ↗
+            </a>
+
+          </figcaption>
+        </figure>
+
+        <figure class="data-card">
+          <a class="data-image" href="assets/images/normal_distribution.png" target="_blank" rel="noopener">
+            <img src="assets/images/normal_distribution.png" alt="Indicator distributions" loading="lazy"></a>
+          <figcaption class="data-description">
+            <h3>Indicator distributions</h3>
+            <p>Population and transport density exhibit right-skewed distributions. Selected variables were
+              log-transformed and indicators scaled for comparison.</p><a class="chart-link"
+              href="assets/images/normal_distribution.png" target="_blank" rel="noopener">View full-size figure ↗</a>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="takeaway"><strong>Key takeaway</strong>
+        <p>Urban development pressures are interconnected, but road infrastructure alone does not guarantee public
+          transport accessibility.</p>
+      </div>
     </section>
 
-    <section id="spatial" class="content-section">
+    <section id="spatial" class="container content-section">
+      <p class="eyebrow">03 — SPATIAL ANALYSIS</p>
       <h2>Risk Is Not Geographically Random</h2>
-      <p class="eyebrow">03 - SPATIAL ANALYSIS</p>
-      <div class="placeholder" role="note">Moran's I scatterplot</div>
-      <div class="placeholder" role="note">LISA cluster map</div>
-      <p>Spatial dependence, hotspots, coldspots and regional patterns.</p>
+      <p>Global Moran’s I and Local Indicators of Spatial Association (LISA), using Queen contiguity, reveal positive
+        spatial association in sustainability risk.</p>
+      <figure class="data-card wide"><a class="data-image" href="assets/images/autocorrelation_plot.png" target="_blank"
+          rel="noopener"><img src="assets/images/autocorrelation_plot.png" alt="Spatial autocorrelation"
+            loading="lazy"></a>
+        <figcaption class="data-description">
+          <h3>Spatial autocorrelation</h3>
+          <p>The scatterplot, LISA map and risk choropleth show high-risk clusters, low-risk clusters and spatial
+            outliers.</p><a class="chart-link" href="assets/images/autocorrelation_plot.png" target="_blank"
+            rel="noopener">View full-size figure ↗</a>
+        </figcaption>
+      </figure>
+      <div class="data-grid">
+        <figure class="data-card"><a class="data-image" href="assets/images/risk_plot.png" target="_blank"
+            rel="noopener"><img src="assets/images/risk_plot.png" alt="Sustainability risk by woreda"
+              loading="lazy"></a>
+          <figcaption class="data-description">
+            <h3>Sustainability risk by woreda</h3>
+            <p>Higher risk is concentrated in areas including Addis Ketema.</p><a class="chart-link"
+              href="assets/images/risk_plot.png" target="_blank" rel="noopener">View full-size figure ↗</a>
+          </figcaption>
+        </figure>
+        <figure class="data-card"><a class="data-image" href="assets/images/ndvi_by_woreda.png" target="_blank"
+            rel="noopener"><img src="assets/images/ndvi_by_woreda.png" alt="Vegetation by woreda" loading="lazy"></a>
+          <figcaption class="data-description">
+            <h3>Vegetation by woreda</h3>
+            <p>NDVI provides a complementary view of vegetation patterns across the city.</p><a class="chart-link"
+              href="assets/images/ndvi_by_woreda.png" target="_blank" rel="noopener">View full-size figure ↗</a>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="takeaway"><strong>Key takeaway</strong>
+        <p>High-risk districts often neighbor other high-risk districts. Low-risk clusters occur in southeastern areas,
+          while spatial outliers appear in Arada and Lideta. These patterns support coordinated planning across district
+          boundaries.</p>
+      </div>
     </section>
 
-    <section id="interactive" class="content-section">
+    <section id="interactive" class="container content-section">
+      <p class="eyebrow">04 — INTERACTIVE EXPLORER</p>
       <h2>Explore Sustainability Risk</h2>
-      <p class="eyebrow">04 - INTERACTIVE EXPLORER</p>
-      <!--<div class="placeholder" role="note">Interactive map coming in Lesson 4</div>-->
-      <div id="risk-map"></div>
-      <p>The analysis reveals meaningful differences across districts and relationships 
-      among development pressure and vegetation. An interactive map and research charts 
-      will be added here in the next lessons.</p>
-    </section>
-
-    <section id="model" class="content-section">
-      <h2>What Explains Sustainability Risk</h2>
-      <p class="eyebrow">05 - MODEL FINDINGS</p>
-     <div class="results-grid">
-
-        <article class="model-card">
-          <strong>33%</strong><span>Variation explained by OLS</span>
-        </article>
-  
-         <article class="model-card">
-          <strong>0.674</strong><span>Spatial lag coefficient</span>
-        </article>
-        
+      <p>Switch indicators, hover over districts or select a woreda to examine its values.</p>
+      <div class="map-panel">
+        <div class="map-toolbar"><label for="map-indicator">Map indicator</label><select id="map-indicator" disabled>
+            <option value="risk_score">Sustainability risk index</option>
+            <option value="road_density">Road density (normalized)</option>
+            <option value="built_pct">Built-up land (normalized)</option>
+            <option value="ndvi_inverse">Inverted NDVI</option>
+            <option value="cluster">Spatial risk clusters (LISA)</option>
+          </select><button id="reset-map" type="button" disabled>Reset view</button></div>
+        <p id="map-status" role="status">Loading district data…</p>
+        <div id="risk-map" aria-label="Interactive map of Addis Ababa districts"></div>
+        <div id="map-legend" aria-label="Map legend"></div>
+        <p id="map-note" class="small"></p><label for="district-select">District details</label><select
+          id="district-select" disabled>
+          <option value="">Choose a district</option>
+        </select>
+        <div id="district-details" aria-live="polite">Select a district to view its indicators.</div>
       </div>
     </section>
 
-    <section id="recommendations" class="content-section muted">
-      
+    <section id="model" class="container content-section">
+      <p class="eyebrow">05 — MODEL FINDINGS</p>
+      <h2>What Explains Sustainability Risk?</h2>
+      <div class="results-grid">
+        <article class="model-card"><strong>33%</strong>
+          <h3>OLS explanatory power</h3>
+          <p>Approximately one-third of risk variation is explained by the socioeconomic predictors.</p>
+        </article>
+        <article class="model-card"><strong>0.674</strong>
+          <h3>Spatial lag coefficient</h3>
+          <p>Positive spatial dependence supports accounting for neighboring district risk.</p>
+        </article>
+      </div>
+      <p>Income, education facilities and health center measures were statistically significant predictors in the OLS
+        analysis. These associations do not establish causation.</p>
+    </section>
+
+    <section id="recommendations" class="container content-section">
+      <p class="eyebrow">06 — STRATEGIC IMPLICATIONS</p>
       <h2>From Analysis to Action</h2>
-      <p class="eyebrow">06 - STRATEGIC IMPLICATIONS</p>
-      
       <div class="action-list">
-
-        <article class="action-items">
-
-          <i data-lucide="trees"
-             class="action-icon"></i>
-          <p>Integrate green infrastructure</p>
-
-          <i data-lucide="diagram-flow-vertical"
-             class="action-icon"></i>
-          <p>Coordinate cross-district planning</p>
-
-          <i data-lucide="target"
-             class="action-icon"></i>
-          <p>Prioritize high-risk areas</p>
+        <article class="action-items"><i data-lucide="trees" aria-hidden="true"></i>
+          <div>
+            <h3>Integrate green infrastructure</h3>
+            <p>Consider vegetation preservation and green space in urban development plans.</p>
+          </div>
         </article>
-        
+        <article class="action-items"><i data-lucide="network" aria-hidden="true"></i>
+          <div>
+            <h3>Coordinate cross-district planning</h3>
+            <p>Account for shared environmental pressures across neighboring woredas.</p>
+          </div>
+        </article>
+        <article class="action-items"><i data-lucide="target" aria-hidden="true"></i>
+          <div>
+            <h3>Prioritize further assessment</h3>
+            <p>Use risk scores and clusters to guide investigation, not as a standalone allocation rule.</p>
+          </div>
+        </article>
       </div>
+      <h3>Research limitations</h3>
+      <p>Survey coverage varies across districts, and the five indicators do not capture every dimension of
+        sustainability, including emissions and housing conditions. The index is a relative assessment, not a forecast
+        or causal measure.</p>
     </section>
 
-    <section id="Resources" class="final-section">
-      
-    </section>
   </main>
-
-  <footer id="Resources" class="final-section">
-    <h2 class="footer">Research Resources</h2>
-    <a class="button" href=>Full Report</a>
-    <a class="button" href=>Presentation</a>
-    <a class="button" href="https://github.com/TegistWorku11/addis-ababa-sustainability/">GitHub Repository</a>
-    <p>Tegist Worku • 2026 | </p>
-    <a href="https://tegistworku11.github.io/#projects"> Back to Portfolio</a>
+  <footer id="resources">
+    <div class="container">
+      <h2>Research Resources</h2>
+      <div class="buttons"><a class="button" href="Final%20Report.docx">Full Report (DOCX)</a><a class="button"
+          href="Final%20Presentation.pdf">Presentation (PDF)</a><a class="button secondary"
+          href="https://github.com/TegistWorku11/addis-ababa-sustainability/">GitHub Repository</a></div>
+      <p>Tegist Worku · 2026 · <a href="https://tegistworku11.github.io/#projects">Back to Portfolio</a></p>
+    </div>
   </footer>
-
-  <script>
-    lucide.createIcons();
-  </script>
-  
+  <script>if (window.lucide) lucide.createIcons();</script>
 </body>
+
 </html>
