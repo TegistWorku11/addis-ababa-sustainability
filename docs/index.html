@@ -172,7 +172,9 @@
       <h2>Explore Sustainability Risk</h2>
       <p>Switch indicators, hover over districts or select a woreda to examine its values.</p>
       <div class="map-panel">
-        <div class="map-toolbar"><label for="map-indicator">Map indicator</label><select id="map-indicator" disabled>
+        <div class="map-toolbar">
+          <label for="map-indicator">Map indicator</label>
+          <select id="map-indicator" disabled>
             <option value="risk_score">Sustainability risk index</option>
             <option value="road_density">Road density (normalized)</option>
             <option value="built_pct">Built-up land (normalized)</option>
@@ -182,8 +184,9 @@
         <p id="map-status" role="status">Loading district data…</p>
         <div id="risk-map" aria-label="Interactive map of Addis Ababa districts"></div>
         <div id="map-legend" aria-label="Map legend"></div>
-        <p id="map-note" class="small"></p><label for="district-select">District details</label><select
-          id="district-select" disabled>
+        <p id="map-note" class="small"></p>
+        <label for="district-select">District details</label>
+        <select id="district-select" disabled>
           <option value="">Choose a district</option>
         </select>
         <div id="district-details" aria-live="polite">Select a district to view its indicators.</div>
