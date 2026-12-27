@@ -1,9 +1,10 @@
 :root {
+    --ink: #1b3248;
     --navy: #211d4c;
     --green: #247d64;
     --background: #f4f7f6;
     --text: #334155;
-    --muted: #64748b;
+    --muted: #526475;
     --border: #dce5e1;
     --max-width: 1200px
 }
@@ -13,7 +14,8 @@
 }
 
 html {
-    scroll-behavior: smooth
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px
 }
 
 body {
@@ -66,7 +68,8 @@ select:focus-visible {
 .container {
     width: min(100%, var(--max-width));
     margin: auto;
-    padding-inline: 24px
+    padding-left: 24px;
+    padding-right: 24px
 }
 
 .site-header {
@@ -74,19 +77,25 @@ select:focus-visible {
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    flex-wrap: wrap;
-    background: var(--navy);
-    color: white;
-    padding: 18px max(24px, calc((100% - var(--max-width))/2 + 24px))
+    padding: 18px max(24px, calc((100% - var(--max-width))/2 + 24px));
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 10
+    
 }
 
 .brand {
-    font-weight: 700;
-    text-decoration: none
+    font-weight: 750;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap
 }
 
 .brand span {
-    font-weight: 400
+    font-weight: 400;
+    color: var(--muted)
 }
 
 nav,
@@ -98,7 +107,9 @@ nav,
 
 nav a {
     font-size: 14px;
-    text-decoration: none
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 600
 }
 
 nav a:hover {
@@ -106,7 +117,7 @@ nav a:hover {
 }
 
 .hero {
-    background: var(--navy);
+    background: linear-gradient(115deg, #211d4c, #1b4677);
     color: white;
     padding: 50px max(24px, calc((100% - var(--max-width)) / 2 + 24px));
     text-align: left;
@@ -114,14 +125,18 @@ nav a:hover {
 
 .hero h1 {
     color: white;
-    font-size: clamp(36px, 5vw, 64px);
-    max-width: 850px;
-    margin: 20px 0;
+    max-width: 770px;
+    margin: 10px 0 16px;
+    font-size: clamp(2rem, 4.6vw, 3.5rem);
+    line-height: 1.13;
+    letter-spacing: -.035em
 }
 
 .hero-description {
-    max-width: 760px;
-    color: #d3e5e2
+    max-width: 700;
+    color: #d3e5e2;
+    font-size: 1.12rem;
+    margin-bottom: 26px
 }
 
 .eyebrow {
@@ -136,14 +151,23 @@ nav a:hover {
     color: #8dd5b9
 }
 
+.hero .button.secondary {
+    background: transparent;
+    border-color: var(--border);
+    color: var(--background)
+
+}
+
 .button,
 button {
-    display: inline-block;
-    border: 1px solid transparent;
-    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 19px;
     background: var(--green);
     color: white;
-    padding: 10px 18px;
+    border: 1px solid transparent;
+    border-radius: 6px;
     font: 600 14px/1.4 Arial, sans-serif;
     text-decoration: none;
     cursor: pointer
@@ -151,7 +175,8 @@ button {
 
 .button.secondary {
     background: transparent;
-    border-color: #b5cdc2
+    border-color: var(--ink);
+    color: var(--navy)
 }
 
 .button:hover,
@@ -189,7 +214,8 @@ button:disabled {
 }
 
 .stats-card {
-    text-align: center
+    text-align: center;
+    box-shadow: 0 5px 18px #132d4010
 }
 
 .stats-card strong,
@@ -405,19 +431,24 @@ select {
 }
 
 footer {
-    background: var(--navy);
-    color: #d4e1e7;
-    padding: 28px 0;
+    background: #eff3f5;
+    padding: 36px 0;
     font-size: 14px
 }
 
+footer .buttons {
+    margin-bottom: 24px
+}
+
 footer h2 {
-    color: white;
-    font-size: 24px
+    color: var(--ink);
+    font-size: 34px
 }
 
 footer p {
-    margin: 18px 0 0
+    font-size: .85rem;
+    color: var(--muted);
+    margin: 0
 }
 
 @media(max-width:768px) {
